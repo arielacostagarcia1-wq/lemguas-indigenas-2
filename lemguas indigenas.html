@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raíces — Aprende lenguas</title>
+<style>
+:root{--green:#16a765;--dark:#0d8050;--ink:#24324a;--muted:#63748b;--line:#dbe4f2;--bg:#f3f6ff;--red:#d95370}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Arial,system-ui,sans-serif;background-color:#f4f1ff;background-image:radial-gradient(ellipse at 8% 12%,rgba(53,205,190,.32) 0,transparent 30%),radial-gradient(ellipse at 92% 8%,rgba(255,183,110,.38) 0,transparent 28%),radial-gradient(ellipse at 85% 78%,rgba(255,132,164,.24) 0,transparent 32%),radial-gradient(ellipse at 12% 88%,rgba(131,133,255,.25) 0,transparent 32%),linear-gradient(135deg,#f2f8ff 0%,#f5f0ff 48%,#fff6ec 100%);background-attachment:fixed;background-size:cover}
+button{font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+[hidden]{display:none!important}
+.app{max-width:900px;margin:auto;padding:20px 16px 45px;position:relative}
+.top{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:bold;margin-bottom:20px;color:#263653}
+.logo{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#16a765,#20b9c4);border-radius:50%;color:white;box-shadow:0 5px 14px #16a76544}
+.hero,.course,.unit,.panel,.login-box,.dashboard-info{background:rgba(255,255,255,.96);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 8px 22px #425b8410;backdrop-filter:blur(6px)}
+.hero{background:linear-gradient(120deg,#7257e8 0%,#4385e8 52%,#23b9a4 100%);color:white;border-color:#5140bd;box-shadow:0 12px 28px #5548b322}
+.hero h1{margin:8px 0;font-size:clamp(30px,5vw,48px);color:#fff}
+.hero p{margin-bottom:0;color:#f3f7ff}
+.section-title{margin:24px 0 12px}
+.languages{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+.lang,.level,.choice,.btn{border:2px solid var(--line);border-bottom-width:4px;background:white;border-radius:12px;padding:11px;color:var(--ink);font-weight:bold}
+.lang{text-align:left;min-height:88px;transition:transform .16s,box-shadow .16s,border-color .16s}
+.lang:hover,.next-card:hover,.dashboard-nav .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #354c7520}
+.lang:nth-child(1){background:#fff7df;border-color:#f1c968}
+.lang:nth-child(2){background:#eaf7ff;border-color:#83c9ee}
+.lang:nth-child(3){background:#f1edff;border-color:#b9a8f3}
+.lang:nth-child(4){background:#e8fbf3;border-color:#78d2ad}
+.lang:nth-child(5){background:#fff0f2;border-color:#f1a1b1}
+.lang.selected{box-shadow:0 0 0 3px #16a76538;border-color:#16a765;background:#e5fff2}
+.lang small{display:block;color:var(--muted);font-weight:normal;margin-top:5px}
+.btn-primary{background:linear-gradient(135deg,#19b66d,#0e9363);border-color:#08774d;box-shadow:0 4px 0 #08774d;color:white;margin-top:12px}
+.btn-primary:hover{filter:brightness(1.06)}
+.course{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,rgba(255,255,255,.97),rgba(240,251,255,.96))}
+.course h2{margin:3px 0}
+.muted{color:var(--muted);font-size:12px}
+.xp{font-weight:bold;color:#885500;background:linear-gradient(120deg,#fff2bd,#ffe7a3);padding:10px;border-radius:10px;border:1px solid #f2d176}
+.unit{padding:15px}
+.team{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.team span{background:#f1f6ec;color:#4d7140;padding:5px 8px;border-radius:8px;font-size:11px}
+.levels{display:flex;gap:7px;overflow-x:auto;padding:10px 0}
+.level{flex:0 0 auto;font-size:11px;padding:8px;background:#fff}
+.level.done{border-color:#93d676;color:#438b13;background:#effbe9}
+.level.selected{background:#e8fff0;border-color:#16a765;color:#08774d}
+.panel h2,.panel h3{margin-top:0}
+.word{padding:11px;margin:8px 0;border:2px solid #dbe4f2;border-radius:11px;background:linear-gradient(100deg,#fff,#f5f8ff)}
+.word strong,.word small{display:block}
+.word strong{color:#3658a8}
+.word small{color:var(--muted);margin-top:3px}
+.notice{padding:12px;background:#fff5d9;border:1px solid #f1dfa4;border-radius:10px;color:#70551c;font-size:12px;line-height:1.45;margin-top:12px}
+.source{font-size:12px;display:inline-block;margin-top:10px}
+.quiz-grid{display:grid;grid-template-columns:1fr 300px;gap:14px}
+.progress{height:10px;background:#e5eaf5;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,#19b66d,#20b9c4,#5883ed);width:0}
+.choices{display:grid;gap:8px}
+.choice{text-align:left;transition:background .15s,border-color .15s}
+.choice:hover:not(:disabled){background:#f0f7ff;border-color:#8bbbe7}
+.choice.correct{background:#e6fff0;border-color:#63c98e}
+.choice.wrong{background:#fff0f2;border-color:#e89aa8}
+.score{font-size:12px;font-weight:bold;margin:8px 0}
+.good{color:#48a015}
+.bad{color:var(--red)}
+.feedback{min-height:22px;color:var(--muted);font-size:12px;margin:8px 0}
+.answer{min-height:42px;padding:10px;border:2px dashed #9bcf7e;border-radius:10px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}
+.login-box{max-width:430px;margin:30px auto;padding:24px}
+.login-box label{display:block;margin:12px 0 6px;font-weight:bold}
+.login-box input{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit}
+.login-error{min-height:20px;color:var(--red);font-size:13px;margin-top:8px}
+.logout{margin-left:auto}
+.btn-secondary{display:block;margin:12px auto 0;background:#fff;color:var(--ink)}
+.avatar-choices{display:grid;grid-template-columns:repeat(4,minmax(54px,1fr));gap:10px;margin:12px 0}
+.avatar-choice{font-size:30px;background:white;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:8px}
+.avatar-choice.selected{border-color:#16a765;background:#e5fff2;box-shadow:0 0 0 3px #16a76525}
+.dashboard-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 70px}
+.dashboard-nav .btn{min-height:78px;text-align:left;background:linear-gradient(145deg,#fff,#f2f5ff);border-color:#d5def0;transition:transform .16s,box-shadow .16s}
+.dashboard-nav .btn:nth-child(1){border-bottom-color:#38a5dc}
+.dashboard-nav .btn:nth-child(2){border-bottom-color:#a382e5}
+.dashboard-nav .btn:nth-child(3){border-bottom-color:#f0a04e}
+.dashboard-center{max-width:390px;margin:0 auto 40px}
+.next-card{width:100%;min-height:190px;text-align:left;background:linear-gradient(145deg,#fff,#eff8ff);border:2px solid #8dc8ea;border-bottom-width:5px;border-radius:16px;padding:20px;font-weight:bold;color:var(--ink);box-shadow:0 8px 20px #4589ae1b}
+.next-card strong{display:block;font-size:20px;margin-bottom:12px;color:#4166cc}
+.results-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.results-actions .btn{margin-top:0;flex:1 1 180px}
+@media(max-width:700px){body{background-attachment:scroll}}
+@media(max-width:640px){.dashboard-nav{grid-template-columns:1fr;margin:18px 0 36px}.dashboard-nav .btn{min-height:58px}.dashboard-center{margin-bottom:24px}}
+@media(max-width:720px){.quiz-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><span class="logo">✳</span><span>Raíces <span class="muted">· lenguas vivas</span></span><span class="muted" id="accountLabel"></span><button class="btn logout" id="logoutButton" hidden>Cerrar sesión</button></header>
+
+<section id="homeScreen" class="login-box">
+<h2>Inicio de Raíces</h2>
+<p class="muted">Elige cómo quieres empezar. Con Google puedes sincronizar tu progreso; como invitado se guarda solo en este navegador.</p>
+<div class="login-error" id="loginError" aria-live="polite"></div>
+<button class="btn btn-primary" id="loginButton">Iniciar sesión con Google</button>
+<button class="btn btn-secondary" id="guestButton">Entrar como invitado</button>
+<p class="muted">Como invitado, tu avance queda guardado solo en este navegador y no se sincroniza. Puedes iniciar sesión con Google cuando quieras sincronizarlo.</p>
+<p class="muted">Los perfiles de versiones anteriores guardados solo por nombre no se transfieren automáticamente.</p>
+</section>
+
+<section id="profileSetup" class="login-box" hidden>
+<h2>Personaliza tu perfil</h2>
+<p class="muted">Elige el nombre que aparecerá en Raíces y un avatar.</p>
+<label for="profileName">Tu nombre</label>
+<input id="profileName" type="text" maxlength="40" autocomplete="nickname" placeholder="Escribe tu nombre">
+<p><b>Elige tu avatar</b></p>
+<div id="avatarChoices" class="avatar-choices" role="group" aria-label="Elige tu avatar">
+<button class="avatar-choice" type="button" data-avatar="🌱" aria-label="Planta" aria-pressed="false">🌱</button>
+<button class="avatar-choice" type="button" data-avatar="🦊" aria-label="Zorro" aria-pressed="false">🦊</button>
+<button class="avatar-choice" type="button" data-avatar="🐢" aria-label="Tortuga" aria-pressed="false">🐢</button>
+<button class="avatar-choice" type="button" data-avatar="🦋" aria-label="Mariposa" aria-pressed="false">🦋</button>
+<button class="avatar-choice" type="button" data-avatar="🐸" aria-label="Rana" aria-pressed="false">🐸</button>
+<button class="avatar-choice" type="button" data-avatar="🌺" aria-label="Flor" aria-pressed="false">🌺</button>
+<button class="avatar-choice" type="button" data-avatar="🦉" aria-label="Búho" aria-pressed="false">🦉</button>
+<button class="avatar-choice" type="button" data-avatar="🐆" aria-label="Jaguar" aria-pressed="false">🐆</button>
+</div>
+<div class="login-error" id="profileError" aria-live="polite"></div>
+<button class="btn btn-primary" id="saveProfileButton" disabled>Guardar perfil y empezar</button>
+</section>
+
+<p id="syncStatus" class="notice" aria-live="polite" hidden></p>
+<section class="hero" id="introHero"><div><b>APRENDE A TU RITMO</b><h1>Una palabra abre un mundo.</h1><p>Estudia expresiones y practica en los dos sentidos. Cada lengua tiene variantes: revisa de qué material viene cada ejemplo.</p></div></section>
+
+<section id="dashboard" hidden>
+<nav class="dashboard-nav" aria-label="Opciones de inicio">
+<button class="btn" id="homeChangeLanguage">Cambiar de idioma</button>
+<button class="btn" id="viewOthersProgress">Ver progreso de los demás</button>
+<button class="btn" id="viewMyProgress">Ver tu progreso</button>
+</nav>
+<div class="dashboard-center">
+<button class="next-card" id="homeNextButton"><strong id="homeNextTitle">Siguiente nivel</strong><span id="homeNextDescription">Elige una lengua para empezar tu curso.</span></button>
+</div>
+<section class="dashboard-info" id="dashboardInfo" hidden aria-live="polite"></section>
+</section>
+
+<section id="picker" hidden>
+<h2 class="section-title">Escoge una lengua</h2>
+<div class="languages" id="languageList"></div>
+<button class="btn btn-primary" id="acceptButton" disabled>Aceptar y empezar</button>
+</section>
+
+<section id="study" hidden>
+<div class="course"><div><div class="muted">TU CURSO</div><h2 id="courseName"></h2><div class="muted" id="courseVariant"></div></div><div class="xp">⭐ <span id="xpValue">0</span> XP</div></div>
+<div class="unit">
+<button class="btn" id="changeLanguage">Cambiar idioma</button>
+<p><b id="levelTitle"></b><br><span class="muted" id="levelSub"></span></p>
+<div class="muted">Niveles aprobados en esta lengua: <b id="learnedCount">0</b></div>
+<div class="levels" id="levelList"></div>
+</div>
+<div class="quiz-grid">
+<section class="panel" id="lesson"></section>
+<section class="panel" id="quiz" hidden>
+<button class="btn" id="backButton">Volver al vocabulario</button>
+<button class="btn" id="practiceHomeButton">Pantalla de inicio</button>
+<h3>Práctica</h3>
+<div class="muted" id="phaseName"></div>
+<p id="progressText" class="muted"></p>
+<div class="progress"><div class="bar" id="progressBar"></div></div>
+<div class="score" id="scoreLine"></div>
+<p id="question"></p>
+<div class="choices" id="choices"></div>
+<div class="feedback" id="feedback"></div>
+<button class="btn btn-primary" id="nextButton" disabled>Siguiente</button>
+<div class="results-actions" id="resultsActions" hidden>
+<button class="btn btn-primary" id="continueButton">Continuar</button>
+<button class="btn" id="resultsHomeButton">Pantalla de inicio</button>
+</div>
+<div class="notice">Las expresiones pueden variar por comunidad. Para pronunciación y conversación, busca también materiales y hablantes de la variante.</div>
+</section>
+</div>
+</section>
+<p id="storageWarning" class="notice" hidden>No se pudo guardar una copia local de recuperación. Se seguirá intentando guardar en tu cuenta de Google.</p>
+<p class="footer">Prototipo educativo: el vocabulario disponible es limitado y se repite. No garantiza fluidez.</p>
+</div>
+
+<script type="module">
+"use strict";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, getDocFromServer, runTransaction, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDDVfAvIyGVZG70J9BIUActj0J7Uc77zgM",
+  authDomain: "raices-f4190.firebaseapp.com",
+  projectId: "raices-f4190",
+  appId: "1:141294472091:web:c293963c49f251d7b22f3e",
+  messagingSenderId: "141294472091"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({prompt:"select_account"});
+
+var languages=[
+{id:"nahuatl",name:"Náhuatl",variant:"Náhuatl de la Huasteca",emoji:"🌱",source:"INALI · Prontuario de náhuatl de la Huasteca",url:"https://site.inali.gob.mx/Micrositios/Prontuarios/nahuatlV.html",note:"La fuente indica náhuatl de la Huasteca; otras variantes pueden usar formas distintas.",words:[["Mah cualli xihualacan","Bienvenidos"],["Mah cualli tonalli","Buenos días"],["Mah cualli teotlac","Buenas tardes"],["Mah cualli yohualli","Buenas noches"],["Mah xiyopalquican ini misentiliztli","Que disfruten de esta reunión"],["Notoca…","Mi nombre es…"],["Mah xipano","Pase usted"],["Mah xinechtlahpopolhui","Con permiso / disculpe usted"],["Tlazohcamati miyac","Muchas gracias"],["Mah xitlacuacan cualli","Buen provecho"],["Tlazohcamati ipampa otitechitaco","Muchas gracias por su visita"],["Icihuaca ximocuepa","Vuelva pronto"],["Mah cualli ohtli","Que te vaya bien / buen camino"],["Timoitase","Adiós / nos vemos"]]},
+{id:"maya",name:"Maya",variant:"Maya yucateco · referencia inicial",emoji:"☀️",source:"Referencia introductoria de maya yucateco",url:"https://www.facebook.com/SantillanaMX/posts/maalob-kiin-es-un-saludo-en-maya-que-significa-buen-d%C3%ADa-o-buen-sol-%EF%B8%8F-y-tak-tu-la/573374951907114/",note:"Referencia inicial, no universal. Confirma las formas con hablantes de la comunidad.",words:[["Ma’alob k’iin","Buen día / buenos días"],["Tak tu la’a’ k’iin","Adiós (hasta otro día)"],["Ma’lob chi’inil k’iin","Buenas tardes"],["Yun bo’otik","Gracias"]]},
+{id:"otomi",name:"Otomí (hñähñu)",variant:"Hñähñu del Valle del Mezquital",emoji:"🪶",source:"INALI · Prontuario hñähñu",url:"https://site.inali.gob.mx/Micrositios/Prontuarios/otomi.html",note:"El prontuario especifica hñähñu del Valle del Mezquital; otomí comprende varias variantes.",words:[["Hogä ehe","Bienvenidos"],["Ga ho ra hmunts’i","Que disfruten de esta reunión"],["Thogi gi zi tsaya","Pase usted a descansar"],["Haxa juä","Buenos días",["Buenos días (saludo común)"]],["Ki hats’i","Buenos días (saludo común)",["Buenos días"]],["Ki dee, texki dee","Buenas tardes"],["Háxkahu̠","Buenas noches"],["Ma tuhu…","Mi nombre es…"],["Ndunthi di jämadi","Muchas gracias"],["Nzaki","Buen provecho"],["Ndunthi di jämadi po rá tso̠ni","Muchas gracias por su visita"],["Ko ri zi nseki, ya dá zi ma","Con permiso, ya me voy"],["Mänt’ä gi pengi","Regresa pronto"],["Ga k’athu, hoga ’ñu","Nos vemos, buen camino"],["Ga nzenguahu̠","Nos vemos pronto"]]},
+{id:"mixteco",name:"Mixteco",variant:"Tu’un Savi · prontuario INALI",emoji:"⛰️",source:"INALI · Prontuario Tu’un Savi",url:"https://site.inali.gob.mx/Micrositios/Prontuarios/pdf/p_mixteco.pdf",note:"Tu’un Savi tiene muchas variantes. Verifica la forma local antes de usarla.",words:[["Nakumichindo","Buenos días / buenas tardes / buenas noches",["Buenos días","Buenas tardes","Buenas noches"]],["Yu’u naniyu…","Mi nombre es…"],["Keta va’ando","Bienvenidos"],["Kunda’ando ta taso, óndo su’a cha va Ka’ao i’a","Que disfruten de esta reunión"],["Ya’an doo","Pase usted"],["Va ya’i su’a","Con permiso / disculpe usted"],["Tiavintío","Muchas gracias"],["Chaan daando chachindo","Buen provecho"],["Nandeo naaga kuia va kichitukundo","Vuelva pronto"],["Na kuun va’a xaún","Que te vaya bien / buen camino"],["Tiavintío chindo vati kichinde’endo nu ie","Muchas gracias por su visita"],["Nitao","Adiós / nos vemos"]]},
+{id:"zapoteco",name:"Zapoteco",variant:"Zapoteco del Valle",emoji:"🌺",source:"Cali Chiu · Curso de zapoteco del Valle, Haverford College",url:"https://oer.haverford.edu/calichiu/chapter/s-4/",note:"Estas formas son del zapoteco del Valle y pueden variar según hora, formalidad y persona.",words:[["¡Zac rsily!","¡Buenos días!"],["¡Zac laizhi!","¡Buen mediodía!"],["¡Zac wzhi!","¡Buenas tardes!"],["¡Zac wxiny!","¡Buenas noches!"],["¿Xa nuu?","¿Cómo estás?"],["Gwenag.","Bien."],["Izyla.","Bien."],["¿Xa nuyu?","¿Cómo está usted?"],["¿Cali chiu?","¿Adónde vas? (informal)"],["¿Cali gweu?","¿Dónde has estado? (informal)"],["Mandad.","En un mandado."],["Nezgag.","Por ahí."],["Xtyozën liu.","Gracias (informal)"],["Xtyozën yu.","Gracias a usted"],["¡As nia!","¡Hola!"],["Yzhajan.","Adiós / hasta luego"]]}
+];
+
+var TOTAL=105,PER_LEVEL=4;
+var labels=["Español → lengua","Lengua → español","Ordena la expresión"];
+var selected=null,current=null,currentUser=null,cloudReady=false,guestMode=false;
+var saveQueue=Promise.resolve(),pendingWrites=0,saveFailed=false;
+var activeProfileName="",activeAvatar="",leaderboardOptIn=false,leaderboardConsentVersion=0;
+var pendingProfile=null,authLoading=false,xp=0,completed={},rewarded={};
+var stage="vocab",level=0,phase=0,questionIndex=0,rightCount=0,wrongCount=0,alreadyAnswered=false,chosenTiles=[],groupCache={};
+
+function byId(id){return document.getElementById(id);}
+function setSyncStatus(message,kind){var box=byId("syncStatus");if(!message){box.hidden=true;box.textContent="";return;}box.hidden=false;box.textContent=message;box.style.background=kind==="error"?"#fff0ed":kind==="ok"?"#efffe7":"#fff9e9";box.style.color=kind==="error"?"#a33":kind==="ok"?"#3e7d1d":"#74613a";}
+function validProgress(value){return value&&typeof value==="object"&&!Array.isArray(value);}
+function safeProgress(data){
+ data=validProgress(data)?data:{};var safeCompleted={},safeRewarded={};
+ if(validProgress(data.completed))Object.keys(data.completed).forEach(function(key){var m=/^(nahuatl|maya|otomi|mixteco|zapoteco):(\d{1,3})$/.exec(key);if(m&&Number(m[2])<TOTAL&&data.completed[key]===true)safeCompleted[key]=true;});
+ if(validProgress(data.rewarded))Object.keys(data.rewarded).forEach(function(key){var m=/^(nahuatl|maya|otomi|mixteco|zapoteco):(\d{1,3}):(\d):(\d)$/.exec(key);if(m&&Number(m[2])<TOTAL&&Number(m[3])<3&&Number(m[4])<PER_LEVEL&&data.rewarded[key]===true)safeRewarded[key]=true;});
+ var n=Number(data.level),lang=languages.find(function(i){return i.id===data.languageId;});
+ return{xp:Number.isFinite(Number(data.xp))&&Number(data.xp)>=0?Math.floor(Number(data.xp)):0,completed:safeCompleted,rewarded:safeRewarded,languageId:lang?lang.id:"",level:Number.isInteger(n)&&n>=0&&n<TOTAL?n:0,updatedAt:Number(data.updatedAt)||0};
+}
+function unionMap(a,b){var r=Object.assign({},validProgress(a)?a:{});if(validProgress(b))Object.keys(b).forEach(function(k){if(b[k]===true)r[k]=true;});return r;}
+function backupKey(uid){return"raicesGoogleBackup_"+uid;}
+function localBackup(){try{return safeProgress(JSON.parse(localStorage.getItem(backupKey(currentUser.uid))||"{}"));}catch(e){return safeProgress({});}}
+function snapshotProgress(){return{xp:xp,completed:completed,rewarded:rewarded,languageId:current?current.id:"",level:current?level:0,updatedAt:Date.now()};}
+function storeBackup(s){try{localStorage.setItem(backupKey(currentUser.uid),JSON.stringify(s));}catch(e){byId("storageWarning").hidden=false;}}
+function showProfileSetup(user,profile){
+ pendingProfile={user:user,profile:profile};byId("homeScreen").hidden=true;byId("introHero").hidden=true;byId("picker").hidden=true;byId("study").hidden=true;byId("profileSetup").hidden=false;byId("logoutButton").hidden=true;byId("profileName").value="";byId("profileError").textContent="";byId("saveProfileButton").disabled=true;activeAvatar="";
+ document.querySelectorAll(".avatar-choice").forEach(function(b){b.classList.remove("selected");b.setAttribute("aria-pressed","false");});
+ setSyncStatus("Solo falta configurar tu nombre y avatar para crear el perfil.","pending");
+}
+function updateProfileForm(){byId("saveProfileButton").disabled=!(byId("profileName").value.trim().length>0&&activeAvatar);}
+async function saveNewProfile(){
+ if(!pendingProfile)return;var name=byId("profileName").value.trim().replace(/\s+/g," ");if(!name||!activeAvatar){byId("profileError").textContent="Escribe tu nombre y selecciona un avatar.";return;}
+ var button=byId("saveProfileButton");button.disabled=true;button.textContent="Guardando…";var user=pendingProfile.user,profile=pendingProfile.profile,ref=doc(db,"users",user.uid);
+ var data={displayName:name,avatar:activeAvatar,xp:Number(profile.xp)||0,completed:profile.completed||{},rewarded:profile.rewarded||{},languageId:profile.languageId||"",level:Number(profile.level)||0,updatedAt:Date.now(),schemaVersion:1,leaderboardOptIn:false};
+ try{
+  await runTransaction(db,async function(t){var snap=await t.get(ref);if(snap.exists()){var old=snap.data();if(old.displayName&&old.avatar){data.displayName=old.displayName;data.avatar=old.avatar;}else t.set(ref,Object.assign({},old,data),{merge:true});}else t.set(ref,data);});
+  activeProfileName=data.displayName;activeAvatar=data.avatar;leaderboardOptIn=Boolean(data.leaderboardOptIn);currentUser=user;completed=data.completed;rewarded=data.rewarded;xp=Math.max(data.xp,Object.keys(rewarded).length*5);
+  var lang=languages.find(function(i){return i.id===data.languageId;});current=lang||null;selected=current;level=current?data.level:0;pendingProfile=null;cloudReady=true;showDashboard();setSyncStatus("Perfil guardado en Google. Ya puedes elegir una lengua para empezar.","ok");
+ }catch(e){byId("profileError").textContent="No se pudo guardar el perfil en Google. Revisa tu conexión e inténtalo otra vez.";setSyncStatus("El perfil todavía no se confirmó en Firestore.","error");console.error("Raíces: profile setup failed",e);button.disabled=false;}
+ finally{button.textContent="Guardar perfil y empezar";}
+}
+function applyProgress(remoteData,backup){
+ var remote=safeProgress(remoteData);backup=safeProgress(backup);completed=unionMap(remote.completed,backup.completed);rewarded=unionMap(remote.rewarded,backup.rewarded);xp=Math.max(remote.xp,backup.xp,Object.keys(rewarded).length*5);
+ var pref=backup.updatedAt>remote.updatedAt?backup:remote;current=languages.find(function(i){return i.id===pref.languageId;})||null;selected=current;level=current?pref.level:0;stage="vocab";
+}
+function showDashboard(){
+ byId("homeScreen").hidden=true;byId("introHero").hidden=true;byId("profileSetup").hidden=true;byId("picker").hidden=true;byId("study").hidden=true;byId("dashboard").hidden=false;byId("logoutButton").hidden=false;byId("accountLabel").textContent=(activeAvatar?activeAvatar+" ":"")+activeProfileName;byId("dashboardInfo").hidden=true;
+ if(current){byId("homeNextTitle").textContent="Siguiente nivel de "+current.name;byId("homeNextDescription").textContent="Nivel "+(level+1)+" · toca aquí para continuar aprendiendo";}
+ else{byId("homeNextTitle").textContent="Elige tu primera lengua";byId("homeNextDescription").textContent="Toca aquí o usa “Cambiar de idioma” para escoger un curso.";}
+}
+function openCourseFromDashboard(){if(!current){byId("dashboard").hidden=true;byId("picker").hidden=false;renderLanguageList();return;}stage="vocab";phase=0;questionIndex=0;byId("dashboard").hidden=true;byId("study").hidden=false;render();}
+function showMyProgress(){
+ var panel=byId("dashboardInfo"),count=current?Object.keys(completed).filter(function(k){return k.indexOf(current.id+":")===0&&completed[k];}).length:0;
+ panel.innerHTML="<b>Tu progreso</b><p>⭐ "+xp+" XP</p><p>Niveles aprobados: "+count+"</p><p>"+(current?current.name+" · nivel "+(level+1):"Todavía no eliges una lengua")+"</p>"+
+ (currentUser&&cloudReady&&!guestMode?'<button class="btn" id="shareLeaderboardButton">'+(leaderboardOptIn?"Dejar de compartir en el ranking":"Compartir mi progreso en el ranking")+'</button><p class="muted" id="shareLeaderboardStatus" aria-live="polite">'+(leaderboardOptIn?(leaderboardConsentVersion>=2?"Tu nombre elegido, avatar, XP, lengua, nivel actual y niveles aprobados se muestran a otros usuarios con Google.":"Compartes nombre, avatar, XP y niveles aprobados; tu lengua y nivel actual no se comparten sin tu autorización."):"Tu progreso no se muestra a otros hasta que lo actives.")+"</p>":'<p class="muted">Como invitado, tu progreso es privado y no aparece en el ranking.</p>');
+ if(leaderboardOptIn&&leaderboardConsentVersion<2&&currentUser&&!guestMode)panel.innerHTML+='<p class="muted">Tu permiso anterior no incluía la lengua y el nivel actual.</p><button class="btn" id="upgradeLeaderboardConsent">Compartir también mi lengua y nivel</button>';
+ panel.hidden=false;var upgrade=document.getElementById("upgradeLeaderboardConsent");if(upgrade)upgrade.onclick=function(){toggleLeaderboardSharing(true);};
+ var share=document.getElementById("shareLeaderboardButton");if(share)share.onclick=function(){toggleLeaderboardSharing(false);};
+}
+async function showOthersProgress(){
+ var panel=byId("dashboardInfo");panel.innerHTML="<b>Progreso de los demás</b><p id=\"leaderboardStatus\">Cargando ranking…</p><ol id=\"leaderboardList\"></ol>";panel.hidden=false;
+ if(!currentUser||!cloudReady||guestMode){byId("leaderboardStatus").textContent="El ranking compartido requiere entrar con Google. El progreso de invitado permanece privado en este navegador.";return;}
+ try{
+  var result=await getDocs(collection(db,"leaderboard")),people=[];
+  result.forEach(function(entry){var d=entry.data();if(typeof d.displayName==="string"&&d.displayName.trim())people.push({name:d.displayName.trim(),avatar:typeof d.avatar==="string"?d.avatar:"🌱",xp:Number.isFinite(Number(d.xp))?Math.max(0,Number(d.xp)):0,levels:Number.isFinite(Number(d.completedLevels))?Math.max(0,Number(d.completedLevels)):0,language:languages.find(function(i){return i.id===d.languageId;}),level:Number.isFinite(Number(d.level))?Math.max(0,Number(d.level)):0});});
+  people.sort(function(a,b){return b.xp-a.xp||b.levels-a.levels||a.name.localeCompare(b.name,"es");});var list=byId("leaderboardList");
+  if(!people.length){byId("leaderboardStatus").textContent="Todavía nadie ha activado compartir su progreso.";return;}
+  byId("leaderboardStatus").textContent="Usuarios que aceptaron compartir · ordenados de mayor a menor XP";
+  people.forEach(function(p){var row=document.createElement("li");row.style.margin="10px 0";row.textContent=p.avatar+" "+p.name+" — "+p.xp+" puntos (XP) · "+(p.language?p.language.name+" nivel "+p.level:"nivel aún no disponible")+" · "+p.levels+" niveles aprobados";list.appendChild(row);});
+ }catch(e){byId("leaderboardStatus").textContent="No se pudo cargar el ranking. Comprueba la conexión y las reglas de Firestore.";console.error("Raíces: leaderboard load failed",e);}
+}
+async function toggleLeaderboardSharing(upgrade){
+ if(!currentUser||guestMode)return;var enable=upgrade===true||!leaderboardOptIn;if(enable&&!window.confirm("¿Aceptas mostrar a otros usuarios tu nombre elegido, avatar, XP, lengua, nivel actual y niveles aprobados en el ranking?"))return;
+ var status=byId("shareLeaderboardStatus"),button=byId("shareLeaderboardButton");if(button)button.disabled=true;if(status)status.textContent="Actualizando…";var userRef=doc(db,"users",currentUser.uid),boardRef=doc(db,"leaderboard",currentUser.uid);
+ try{
+  await saveQueue;await runTransaction(db,async function(t){var snap=await t.get(userRef),remote=safeProgress(snap.exists()?snap.data():{}),mergedLevels=unionMap(remote.completed,completed),mergedRewards=unionMap(remote.rewarded,rewarded),totalLevels=Object.keys(mergedLevels).length,totalXp=Math.max(remote.xp,xp,Object.keys(mergedRewards).length*5);
+   t.set(userRef,{leaderboardOptIn:enable,leaderboardConsentVersion:enable?2:0},{merge:true});
+   if(enable)t.set(boardRef,{displayName:activeProfileName,avatar:activeAvatar||"🌱",xp:totalXp,completedLevels:totalLevels,languageId:current?current.id:"",level:current?level+1:0,updatedAt:Date.now()});else t.delete(boardRef);
+  });
+  leaderboardOptIn=enable;leaderboardConsentVersion=enable?2:0;showMyProgress();
+ }catch(e){if(status)status.textContent="No se pudo actualizar el ranking. Revisa las reglas de Firestore e inténtalo otra vez.";console.error("Raíces: leaderboard consent update failed",e);}
+ finally{var b=byId("shareLeaderboardButton");if(b)b.disabled=false;}
+}
+async function loadCloudProfile(user){
+ authLoading=true;byId("loginButton").disabled=true;byId("loginError").textContent="Conectando con Google y cargando tu progreso…";setSyncStatus("Comprobando el progreso en Firestore…","pending");
+ try{
+  var ref=doc(db,"users",user.uid),snap=await getDocFromServer(ref),cloud=snap.exists()?snap.data():{};currentUser=user;var backup=localBackup();applyProgress(cloud,backup);
+  activeProfileName=String(cloud.displayName||user.displayName||user.email||"Tu perfil").trim();activeAvatar=String(cloud.avatar||"");leaderboardOptIn=cloud.leaderboardOptIn===true;leaderboardConsentVersion=Number(cloud.leaderboardConsentVersion)||0;currentUser=user;
+  if(!cloud.displayName||!cloud.avatar){cloudReady=false;showProfileSetup(user,Object.assign({},safeProgress(cloud),backup));return;}
+  cloudReady=true;saveFailed=false;pendingWrites=0;byId("homeScreen").hidden=true;byId("logoutButton").hidden=false;byId("loginError").textContent="";byId("storageWarning").hidden=true;showDashboard();setSyncStatus("Conectado como "+activeProfileName+". Progreso cargado desde Firestore.","ok");
+  var clean=safeProgress(cloud),needsMerge=Object.keys(backup.completed).length||Object.keys(backup.rewarded).length||backup.xp>clean.xp||backup.updatedAt>clean.updatedAt;if(!snap.exists()||needsMerge)saveActiveProfile();
+ }catch(e){
+  cloudReady=false;currentUser=user;byId("homeScreen").hidden=false;byId("logoutButton").hidden=true;byId("loginError").textContent="No se pudo leer tu progreso desde Firestore. No se modificó el progreso en la nube. Revisa tu conexión y pulsa reintentar.";byId("loginButton").disabled=false;setSyncStatus("Sin sincronizar: no se pudo confirmar el estado de Firestore. Tu progreso en la nube no se sobrescribió.","error");console.error("Raíces: cloud profile load failed",e);
+ }finally{authLoading=false;}
+}
+async function enterProfile(){
+ if(authLoading)return;byId("loginError").textContent="";byId("loginButton").disabled=true;
+ try{
+  if(auth.currentUser){await loadCloudProfile(auth.currentUser);return;}
+  setSyncStatus("Abriendo el inicio de sesión de Google…","pending");
+  try{await signInWithPopup(auth,googleProvider);}catch(popupError){var fallbacks=["auth/popup-blocked","auth/operation-not-supported-in-this-environment"];if(fallbacks.indexOf(popupError&&popupError.code)===-1)throw popupError;setSyncStatus("El navegador bloqueó la ventana; abriremos Google en esta misma pestaña…","pending");await signInWithRedirect(auth,googleProvider);return;}
+ }catch(e){
+  byId("loginButton").disabled=false;var code=e&&e.code,message="No se pudo iniciar sesión con Google. Inténtalo otra vez.";
+  if(code==="auth/unauthorized-domain")message="Firebase no tiene autorizado este sitio. Entra con localhost (no file://) o agrega el dominio del sitio a Firebase Authentication → Configuración → Dominios autorizados.";
+  else if(code==="auth/operation-not-allowed")message="El acceso con Google está desactivado en Firebase Authentication.";
+  else if(code==="auth/popup-closed-by-user")message="Se cerró la ventana de Google antes de iniciar sesión.";
+  else if(code==="auth/network-request-failed")message="No se pudo conectar con Google. Revisa tu internet e inténtalo otra vez.";
+  byId("loginError").textContent=message;setSyncStatus("No se inició sesión. Tu progreso no se modificó.","error");console.error("Raíces: Google sign-in failed",e);
+ }
+}
+function saveActiveProfile(){
+ if(guestMode){var guest=snapshotProgress();try{localStorage.setItem("raicesGuestProgress",JSON.stringify(guest));byId("storageWarning").hidden=true;setSyncStatus("Progreso guardado en este navegador como invitado. No se sincroniza con otros dispositivos.","ok");}catch(e){byId("storageWarning").hidden=false;setSyncStatus("No se pudo guardar el progreso local. Revisa el espacio disponible del navegador.","error");}return;}
+ if(!cloudReady||!currentUser)return;var user=currentUser,snapshot=snapshotProgress();storeBackup(snapshot);pendingWrites++;saveFailed=false;setSyncStatus("Guardando progreso en Firestore…","pending");var ref=doc(db,"users",user.uid);
+ saveQueue=saveQueue.then(function(){return runTransaction(db,async function(t){
+  var snap=await t.get(ref),remote=safeProgress(snap.exists()?snap.data():{}),mergedCompleted=unionMap(remote.completed,snapshot.completed),mergedRewarded=unionMap(remote.rewarded,snapshot.rewarded),mergedXp=Math.max(remote.xp,snapshot.xp,Object.keys(mergedRewarded).length*5),prefer=snapshot.updatedAt>=remote.updatedAt;
+  var data={xp:mergedXp,completed:mergedCompleted,rewarded:mergedRewarded,languageId:prefer?snapshot.languageId:remote.languageId,level:prefer?snapshot.level:remote.level,updatedAt:Math.max(Date.now(),snapshot.updatedAt,remote.updatedAt+1),schemaVersion:1,displayName:activeProfileName,avatar:activeAvatar,leaderboardOptIn:snap.exists()&&snap.data().leaderboardOptIn===true,leaderboardConsentVersion:snap.exists()?Number(snap.data().leaderboardConsentVersion)||0:0};
+  t.set(ref,data);var boardRef=doc(db,"leaderboard",user.uid);
+  if(data.leaderboardOptIn){var levels=Object.keys(mergedCompleted).filter(function(k){return mergedCompleted[k]===true;}).length,board={displayName:activeProfileName,avatar:activeAvatar||"🌱",xp:mergedXp,completedLevels:levels,updatedAt:data.updatedAt};if(data.leaderboardConsentVersion>=2){board.languageId=data.languageId;board.level=data.languageId?data.level+1:0;}t.set(boardRef,board);}else t.delete(boardRef);
+  return data;
+ });}).then(function(saved){
+  if(currentUser&&currentUser.uid===user.uid){leaderboardOptIn=saved.leaderboardOptIn===true;leaderboardConsentVersion=saved.leaderboardConsentVersion||0;var b=safeProgress(saved);try{localStorage.setItem(backupKey(user.uid),JSON.stringify(b));}catch(e){byId("storageWarning").hidden=false;}}
+  pendingWrites=Math.max(0,pendingWrites-1);saveFailed=false;if(!pendingWrites)setSyncStatus("Guardado en Firestore · "+activeProfileName,"ok");
+ }).catch(function(e){pendingWrites=Math.max(0,pendingWrites-1);saveFailed=true;setSyncStatus("Sin sincronizar: el guardado en Firestore falló. La copia local de recuperación se conserva; no se afirmará que está sincronizado. Vuelve a intentarlo cuando haya conexión.","error");console.error("Raíces: Firestore save failed",e);});
+}
+function enterAsGuest(){
+ try{
+  var data=JSON.parse(localStorage.getItem("raicesGuestProgress")||"{}"),p=safeProgress(data);guestMode=true;cloudReady=false;currentUser=null;activeProfileName="Invitado";completed=p.completed;rewarded=p.rewarded;xp=Math.max(p.xp,Object.keys(rewarded).length*5);current=languages.find(function(i){return i.id===p.languageId;})||null;selected=current;level=current?p.level:0;stage="vocab";phase=0;questionIndex=0;activeProfileName="Invitado · solo este navegador";activeAvatar="";showDashboard();byId("logoutButton").textContent="Salir al inicio";setSyncStatus("Entraste como invitado. Tu avance se guarda solo en este navegador; inicia sesión con Google para sincronizarlo.","pending");if(!localStorage.getItem("raicesGuestProgress"))saveActiveProfile();
+ }catch(e){byId("loginError").textContent="No se pudo abrir el modo invitado. Revisa la configuración de almacenamiento del navegador.";}
+}
+async function exitProfile(){
+ if(guestMode){saveActiveProfile();guestMode=false;current=null;selected=null;activeProfileName="";byId("study").hidden=true;byId("picker").hidden=true;byId("dashboard").hidden=true;byId("homeScreen").hidden=false;byId("introHero").hidden=false;byId("profileSetup").hidden=true;byId("logoutButton").hidden=true;byId("logoutButton").textContent="Volver al inicio";byId("accountLabel").textContent="";setSyncStatus("El progreso de invitado quedó guardado en este navegador.","ok");return;}
+ if(!currentUser)return;saveActiveProfile();await saveQueue;if(saveFailed||pendingWrites){byId("loginError").textContent="El último guardado no se confirmó. Permanece en la sesión para reintentar; tu copia de recuperación local se conserva.";return;}
+ try{cloudReady=false;await signOut(auth);currentUser=null;activeProfileName="";current=null;selected=null;byId("study").hidden=true;byId("picker").hidden=true;byId("dashboard").hidden=true;byId("homeScreen").hidden=false;byId("introHero").hidden=false;byId("profileSetup").hidden=true;byId("logoutButton").hidden=true;byId("loginButton").disabled=false;byId("accountLabel").textContent="";byId("loginError").textContent="Sesión cerrada. El progreso confirmado permanece en tu cuenta de Google.";setSyncStatus("","");}
+ catch(e){cloudReady=true;setSyncStatus("No se pudo cerrar sesión. Tu progreso sincronizado sigue disponible.","error");}
+}
+window.addEventListener("online",function(){if(cloudReady&&currentUser)saveActiveProfile();});
+window.addEventListener("beforeunload",function(e){if(pendingWrites>0||saveFailed){e.preventDefault();e.returnValue="";}});
+function makeKey(index){if(typeof index==="undefined")index=level;return current.id+":"+index;}
+function normalize(text){var v=String(text||"").toLowerCase();v=v.normalize("NFD").replace(/[\u0300-\u036f]/g,"");var p=["!","¡","?","¿",".",",","…",";",":"];for(var i=0;i<p.length;i++)v=v.split(p[i]).join("");return v.replace(/\s+/g," ").trim();}
+function meanings(item){var list=[item[1]];if(Array.isArray(item[2]))list=list.concat(item[2]);var r=[];for(var i=0;i<list.length;i++){var parts=String(list[i]).split("/");for(var j=0;j<parts.length;j++){var clean=normalize(parts[j].replace(/\([^)]*\)/g,""));if(clean&&r.indexOf(clean)===-1)r.push(clean);}}return r;}
+function sameMeaning(a,b){var x=meanings(a),y=meanings(b);for(var i=0;i<x.length;i++)if(y.indexOf(x[i])!==-1)return true;return false;}
+function shuffle(list){var r=list.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=r[i];r[i]=r[j];r[j]=t;}return r;}
+function groupsForCurrent(){if(groupCache[current.id])return groupCache[current.id];var bank=current.words,r=[];for(var a=0;a<bank.length-3;a++)for(var b=a+1;b<bank.length-2;b++)for(var c=b+1;c<bank.length-1;c++)for(var d=c+1;d<bank.length;d++)r.push([bank[a],bank[b],bank[c],bank[d]]);groupCache[current.id]=r;return r;}
+function wordsFor(index){if(typeof index==="undefined")index=level;if(current.words.length<=PER_LEVEL)return current.words.slice();var groups=groupsForCurrent();return groups[index%groups.length];}
+function sentenceWords(){var bank=[];for(var i=0;i<current.words.length;i++)if(current.words[i][0].trim().split(/\s+/).length>1)bank.push(current.words[i]);var r=[];for(var j=0;j<bank.length&&r.length<PER_LEVEL;j++){var item=bank[(level*3+j)%bank.length];if(!r.some(function(x){return x[0]===item[0];}))r.push(item);}var base=wordsFor();for(var k=0;k<base.length&&r.length<PER_LEVEL;k++)if(!r.some(function(x){return x[0]===base[k][0];}))r.push(base[k]);while(r.length<PER_LEVEL)r.push(r[0]);return r;}
+function renderLanguageList(){var html="";for(var i=0;i<languages.length;i++){var item=languages[i],c=selected&&selected.id===item.id?" selected":"";html+='<button class="lang'+c+'" data-id="'+item.id+'"><span class="emoji">'+item.emoji+"</span><b>"+item.name+"</b><small>"+item.variant+"</small></button>";}byId("languageList").innerHTML=html;var buttons=document.querySelectorAll(".lang");for(var j=0;j<buttons.length;j++)buttons[j].onclick=function(){var id=this.getAttribute("data-id");selected=languages.find(function(item){return item.id===id;});renderLanguageList();byId("acceptButton").disabled=false;};}
+function renderLevelList(){var html="";for(var i=0;i<TOTAL;i++){var done=Boolean(completed[makeKey(i)]),open=i===0||Boolean(completed[makeKey(i-1)]),classes="level"+(i===level?" selected":"")+(done?" done":"");html+='<button class="'+classes+'" data-level="'+i+'" '+(open?"":"disabled")+">"+(done?"✓ ":"")+String(i+1)+(i===49?" · Reto":"")+"</button>";}byId("levelList").innerHTML=html;var buttons=document.querySelectorAll(".level");for(var j=0;j<buttons.length;j++)buttons[j].onclick=function(){if(this.disabled)return;level=Number(this.getAttribute("data-level"));phase=0;questionIndex=0;stage="vocab";render();saveActiveProfile();};byId("levelTitle").textContent="Nivel "+(level+1)+(level>=49?": Reto de frases":": Vocabulario");byId("levelSub").textContent=TOTAL+" niveles · 4 elementos por nivel · "+current.name;}
+function renderCards(list){var html="";for(var i=0;i<list.length;i++)html+='<div class="word"><strong>'+list[i][0]+"</strong><small>"+list[i][1]+"</small></div>";return html;}
+function renderLesson(){var list=wordsFor(),html='<div><h2>'+current.emoji+" Nivel "+(level+1)+"</h2><div class=\"muted\">"+current.name+" · "+current.variant+"</div></div>";html+='<p class="question">Estudia estas expresiones. Después practica del español a la lengua y luego al revés.</p><div class="vocab">'+renderCards(list)+"</div>";if(level>=49)html+='<p class="question">También estudiarás y ordenarás estas expresiones:</p><div class="vocab">'+renderCards(sentenceWords())+"</div>";html+='<button class="btn btn-primary" id="startButton">Empezar práctica</button><div class="notice">'+current.note+" El banco tiene "+current.words.length+" expresiones y algunas se repiten. Para 105 niveles con cuatro expresiones nuevas harían falta 420 traducciones revisadas. Ordenar frases existentes no enseña a crear oraciones nuevas.</div><a class=\"source\" href=\""+current.url+'" target="_blank" rel="noopener">Consultar fuente: '+current.source+"</a>";byId("lesson").innerHTML=html;byId("startButton").onclick=startQuiz;}
+function render(){if(!current)return;byId("courseName").textContent=current.emoji+" "+current.name;byId("courseVariant").textContent=current.variant;byId("xpValue").textContent=String(xp);renderLevelList();var prefix=current.id+":",count=Object.keys(completed).filter(function(k){return k.indexOf(prefix)===0&&completed[k];}).length;byId("learnedCount").textContent=String(count);var inQuiz=stage==="quiz"||stage==="results";byId("resultsActions").hidden=stage!=="results";byId("nextButton").hidden=stage==="results";byId("practiceHomeButton").hidden=stage!=="quiz";byId("lesson").hidden=inQuiz;byId("quiz").hidden=!inQuiz;if(stage==="quiz")renderQuestion();else if(!inQuiz)renderLesson();}
+function startQuiz(){stage="quiz";phase=0;questionIndex=0;rightCount=0;wrongCount=0;alreadyAnswered=false;chosenTiles=[];render();updateScore();}
+function choicesFor(question,reverse){var source=reverse?languages.reduce(function(all,l){return all.concat(l.words);},[]):wordsFor(),options=[];for(var i=0;i<source.length;i++){var label=reverse?source[i][1]:source[i][0],correct=sameMeaning(question,source[i]),old=options.find(function(o){return normalize(o.text)===normalize(label);});if(old){if(correct)old.correct=true;}else options.push({text:label,correct:correct});}var answer=reverse?question[1]:question[0];if(!options.some(function(o){return normalize(o.text)===normalize(answer);}))options.push({text:answer,correct:true});var right=options.filter(function(o){return o.correct;}),wrong=shuffle(options.filter(function(o){return!o.correct;}));return shuffle(right.concat(wrong.slice(0,Math.max(0,4-right.length))));}
+function getCurrentQuestion(){return phase===2?sentenceWords()[questionIndex]:wordsFor()[questionIndex];}
+function renderQuestion(){
+ var question=getCurrentQuestion(),totalPhases=level>=49?3:2;
+ if(questionIndex>=PER_LEVEL){if(phase===0){phase=1;questionIndex=0;alreadyAnswered=false;renderQuestion();return;}if(phase===1&&level>=49){phase=2;questionIndex=0;alreadyAnswered=false;renderQuestion();return;}finishLevel();return;}
+ byId("phaseName").textContent=labels[phase];byId("progressText").textContent="Pregunta "+(questionIndex+1)+" de "+PER_LEVEL;byId("progressBar").style.width=(((phase*PER_LEVEL+questionIndex)/(totalPhases*PER_LEVEL))*100)+"%";byId("question").textContent="";byId("choices").innerHTML="";byId("feedback").textContent="";byId("nextButton").disabled=true;
+ if(phase===2){renderSentenceQuestion(question);return;}
+ var reverse=phase===1;byId("question").textContent=reverse?"¿Qué significa “"+question[0]+"” en español?":"¿Cómo se dice “"+question[1]+"” en "+current.name+"?";
+ var options=choicesFor(question,reverse),html="";for(var i=0;i<options.length;i++)html+='<button class="choice" data-choice="'+i+'">'+options[i].text+"</button>";byId("choices").innerHTML=html;var buttons=document.querySelectorAll(".choice");
+ for(var j=0;j<buttons.length;j++)buttons[j].onclick=function(){if(alreadyAnswered)return;alreadyAnswered=true;var chosen=options[Number(this.getAttribute("data-choice"))];for(var k=0;k<buttons.length;k++){buttons[k].disabled=true;if(options[k].correct)buttons[k].classList.add("correct");}if(!chosen.correct)this.classList.add("wrong");grade(chosen.correct,reverse?question[1]:question[0]);};
+}
+function renderSentenceQuestion(question){
+ var parts=question[0].trim().split(/\s+/),mixed=shuffle(parts.map(function(word,index){return{word:word,index:index};}));byId("question").textContent="Ordena la expresión que significa “"+question[1]+"”.";var html='<div class="answer" id="answerBox"></div><div class="tiles">';
+ for(var i=0;i<mixed.length;i++)html+='<button class="choice tile" data-tile="'+mixed[i].index+'">'+mixed[i].word+"</button>";
+ html+='</div><button class="btn" id="resetTiles">Borrar y ordenar otra vez</button>';byId("choices").innerHTML=html;byId("nextButton").textContent="Comprobar expresión";
+ byId("resetTiles").onclick=function(){if(alreadyAnswered)return;chosenTiles=[];byId("answerBox").textContent="";var all=document.querySelectorAll(".tile");for(var k=0;k<all.length;k++)all[k].disabled=false;byId("nextButton").disabled=true;};
+ var buttons=document.querySelectorAll(".tile");for(var j=0;j<buttons.length;j++)buttons[j].onclick=function(){if(alreadyAnswered)return;var index=Number(this.getAttribute("data-tile"));if(chosenTiles.some(function(t){return t.index===index;}))return;chosenTiles.push({index:index,word:this.textContent.trim()});this.disabled=true;byId("answerBox").textContent=chosenTiles.map(function(t){return t.word;}).join(" ");if(chosenTiles.length===parts.length)byId("nextButton").disabled=false;};
+ byId("nextButton").onclick=function(){if(alreadyAnswered||chosenTiles.length!==parts.length)return;alreadyAnswered=true;var response=chosenTiles.map(function(t){return t.word;}).join(" ");grade(normalize(response)===normalize(question[0]),question[0]);};
+}
+function updateScore(){byId("scoreLine").innerHTML='<span class="good">Correctas: '+rightCount+'</span>　<span class="bad">Errores: '+wrongCount+"</span>";byId("xpValue").textContent=String(xp);}
+function grade(isCorrect,correctText){
+ if(isCorrect){rightCount++;var key=makeKey()+":"+phase+":"+questionIndex;if(!rewarded[key]){xp+=5;rewarded[key]=true;saveActiveProfile();byId("feedback").textContent="¡Correcto! +5 XP";}else byId("feedback").textContent="¡Correcto! Esta pregunta ya había dado XP.";}
+ else{wrongCount++;byId("feedback").textContent="Incorrecto. Una respuesta aceptada es: "+correctText;}
+ updateScore();saveActiveProfile();byId("nextButton").disabled=false;byId("nextButton").textContent="Siguiente";byId("nextButton").onclick=function(){if(!alreadyAnswered)return;questionIndex++;alreadyAnswered=false;chosenTiles=[];renderQuestion();};
+}
+function finishLevel(){
+ stage="results";var total=(level>=49?3:2)*PER_LEVEL,passed=rightCount>=Math.ceil(total*.75);if(passed){completed[makeKey()]=true;saveActiveProfile();}
+ byId("practiceHomeButton").hidden=true;byId("phaseName").textContent="Resultado";byId("progressText").textContent=total+" de "+total+" preguntas";byId("progressBar").style.width="100%";
+ byId("question").textContent=passed?"Nivel aprobado: "+rightCount+" correctas y "+wrongCount+" errores.":"Nivel no aprobado: "+rightCount+" correctas y "+wrongCount+" errores.";byId("choices").innerHTML="";
+ byId("feedback").textContent=passed?(level<TOTAL-1?"Desbloqueaste el siguiente nivel.":"Completaste los niveles."):"Necesitas al menos 75%. Puedes intentarlo de nuevo.";
+ updateScore();byId("resultsActions").hidden=false;byId("nextButton").hidden=true;byId("continueButton").textContent=passed?"Continuar":"Reintentar nivel";
+ byId("continueButton").onclick=function(){if(!passed){startQuiz();return;}if(level<TOTAL-1)level++;stage="vocab";phase=0;questionIndex=0;byId("resultsActions").hidden=true;byId("nextButton").hidden=false;render();saveActiveProfile();};
+ byId("resultsHomeButton").onclick=function(){byId("resultsActions").hidden=true;byId("nextButton").hidden=false;showDashboard();saveActiveProfile();};
+ renderLevelList();var prefix=current.id+":";byId("learnedCount").textContent=String(Object.keys(completed).filter(function(k){return k.indexOf(prefix)===0&&completed[k];}).length);
+}
+function initialize(){
+ renderLanguageList();byId("loginButton").onclick=enterProfile;byId("guestButton").onclick=enterAsGuest;byId("saveProfileButton").onclick=saveNewProfile;byId("profileName").addEventListener("input",updateProfileForm);
+ document.querySelectorAll(".avatar-choice").forEach(function(button){button.onclick=function(){activeAvatar=this.getAttribute("data-avatar");document.querySelectorAll(".avatar-choice").forEach(function(item){var chosen=item===button;item.classList.toggle("selected",chosen);item.setAttribute("aria-pressed",String(chosen));});updateProfileForm();};});
+ byId("logoutButton").onclick=exitProfile;byId("homeNextButton").onclick=openCourseFromDashboard;
+ byId("homeChangeLanguage").onclick=function(){byId("dashboard").hidden=true;byId("picker").hidden=false;renderLanguageList();};
+ byId("viewMyProgress").onclick=showMyProgress;byId("viewOthersProgress").onclick=showOthersProgress;
+ byId("changeLanguage").onclick=function(){byId("study").hidden=true;showDashboard();};
+ byId("continueButton").onclick=function(){};byId("resultsHomeButton").onclick=function(){};
+ getRedirectResult(auth).catch(function(e){byId("loginButton").disabled=false;var message=e&&e.code==="auth/unauthorized-domain"?"Firebase no tiene autorizado este sitio. Usa localhost o agrega el dominio a Authentication → Configuración → Dominios autorizados.":"No se completó el inicio de sesión de Google. Inténtalo otra vez.";byId("loginError").textContent=message;setSyncStatus("No se inició sesión. Tu progreso no se modificó.","error");console.error("Raíces: Google redirect sign-in failed",e);});
+ onAuthStateChanged(auth,function(user){
+  if(user){currentUser=user;if(!cloudReady)loadCloudProfile(user);}
+  else{cloudReady=false;currentUser=null;if(guestMode)return;if(byId("homeScreen").hidden){current=null;selected=null;byId("study").hidden=true;byId("picker").hidden=true;byId("dashboard").hidden=true;byId("profileSetup").hidden=true;byId("homeScreen").hidden=false;byId("introHero").hidden=false;}byId("logoutButton").hidden=true;}
+ });
+ byId("acceptButton").onclick=function(){if(!selected||(!guestMode&&(!cloudReady||!currentUser)))return;current=selected;level=0;stage="vocab";byId("picker").hidden=true;byId("study").hidden=true;showDashboard();saveActiveProfile();};
+ byId("backButton").onclick=function(){stage="vocab";render();};
+ byId("practiceHomeButton").onclick=function(){stage="vocab";alreadyAnswered=false;showDashboard();saveActiveProfile();};
+}
+initialize();
+</script>
+</body>
+</html>
